@@ -9,7 +9,7 @@ Inputs and outputs are kept in the `tutu:io` storage space `in` and `out` tags, 
 ## Transformations about arbitrary points
 Minecraft display entities use their _world position_ as transformation origins. Tutu lets you define the origin at an _arbitrary position_ using `tutu:transform`:
 ```mcfunction
-data modify storage tutu:io in set value {origin: <ORIGIN>, transformation: <TRANSFORMATION>}
+data modify storage tutu:io in set value {origin:<ORIGIN>,transformation:<TRANSFORMATION>}
 function tutu:transform
 data modify entity <ENTITY> transformation set from storage tutu:io out
 ```
@@ -19,14 +19,14 @@ data modify entity <ENTITY> transformation set from storage tutu:io out
 
 For convenience, transformations can be specified in a single command using the _function tags_ `#tutu:transform/by_<FORMAT>`:
 ```mcfunction
-execute as <ENTITY> run function #tutu:transform/by_<FORMAT> {origin: <ORIGIN>, transformation: <TRANSFORMATION>}
+execute as <ENTITY> run function #tutu:transform/by_<FORMAT> {origin:<ORIGIN>,transformation:<TRANSFORMATION>}
 ```
 - `<FORMAT>` is the rotation convention, either: `quaternion`, `axis-angle`, or `angle`. See the [Example](#example-making-a-spinning-globe) and [Conversions between rotation formats](#conversions-between-rotation-formats) sections for details
 - If `<ENTITY>` is a display entity, its current transformation will be updated automatically
 ## Relative rotations
 Minecraft display transformations are absolute. Tutu lets you _rotate relative to a previous transformation_ using `tutu:rotate`:
 ```mcfunction
-data modify storage tutu:io in set value {origin: <ORIGIN>, rotation: <ROTATION>, transformation: <TRANSFORMATION>}
+data modify storage tutu:io in set value {origin:<ORIGIN>,rotation:<ROTATION>,transformation:<TRANSFORMATION>}
 function tutu:rotate
 data modify entity <ENTITY> transformation set from storage tutu:io out
 ```
@@ -37,7 +37,7 @@ data modify entity <ENTITY> transformation set from storage tutu:io out
 
 Like transformations, rotations can be specified in a single command using the _function tags_ `#tutu:rotate/by_<FORMAT>`:
 ```mcfunction
-execute as <ENTITY> run function #tutu:rotate/by_<FORMAT> {origin: <ORIGIN>, rotation: <ROTATION>}
+execute as <ENTITY> run function #tutu:rotate/by_<FORMAT> {origin:<ORIGIN>,rotation:<ROTATION>}
 ```
 - `<FORMAT>` is the rotation convention, either: `quaternion`, `axis-angle`, or `angle`. See the [Example](#example-making-a-spinning-globe) and [Conversions between rotation formats](#conversions-between-rotation-formats) sections for details
 - If `<ENTITY>` is a display entity, supplies its current transformation into `<TRANSFORMATION>` and updates it with the new value automatically
@@ -59,16 +59,16 @@ where `<OLD_FORMAT>` and `<NEW_FORMAT>` are any of the following rotation conven
 **init.mcfunction**
 ```mcfunction
 # summon item display
-summon item_display 0. 0. 0. {Tags: [demo], item: {id: player_head, components: {...}}}
+summon item_display 0. 0. 0. {Tags:[demo],item:{id:player_head,components:{...}}}
 
 # turn item display
-execute as @e[tag=demo] run function #tutu:transform/by_angle {origin: [0., -0.25, 0.], transformation: {right_rotation:[0., 0., 23.], scale: [1., 1., 1.]}}
+execute as @e[tag=demo] run function #tutu:transform/by_angle {origin:[0.,-0.25,0.],transformation:{right_rotation:[0.,0.,23.],scale:[1.,1.,1.]}}
 ```
 
 **loop.mcfunction**
 ```mcfunction
-execute as @e[tag=demo] run function #tutu:rotate/by_axis-angle {rotation: {axis: [-0.3978, 0.9175, 0.], angle: 5.}, origin: [0., -0.25, 0.]}
+execute as @e[tag=demo] run function #tutu:rotate/by_axis-angle {rotation:{axis:[-0.3978,0.9175,0.],angle:5.},origin:[0.,-0.25,0.]}
 ```
-First, the player head (item display) is summoned and tilted about its z-axis by 23 degrees with respect to its center using `#tutu:transform` (**init.mcfunction**). A unit-scaled player head (`[1., 1., 1.]`) is half a block tall, so its center is `[0., -0.25, 0.]` relative to the entity's world position.
+First, the player head (item display) is summoned and tilted about its z-axis by 23 degrees with respect to its center using `#tutu:transform` (**init.mcfunction**). A unit-scaled player head (`[1.,1.,1.]`) is half a block tall, so its center is `[0.,-0.25,0.]` relative to the entity's world position.
 
 Next, the item display is revolved abound its oblique axis by 5 degrees with respect to its center using `#tutu:rotate` (**loop.mcfunction**). This rotation can be updated continuously when placed in a ticking function or repeating command block. That's it!
