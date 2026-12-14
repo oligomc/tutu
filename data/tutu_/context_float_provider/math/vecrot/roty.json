@@ -1,0 +1,84 @@
+{
+  "type": "minecraft:mul",
+  "inputs": [
+    2,
+    {
+      "type": "minecraft:add",
+      "inputs": [
+        {
+          "type": "minecraft:mul",
+          "inputs": [
+            {
+              "type": "minecraft:storage",
+              "storage": "tutu_:",
+              "path": "math.dot.out"
+            },
+            {
+              "type": "minecraft:storage",
+              "storage": "tutu_:",
+              "path": "math.vecrot.in.quat[1]"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:mul",
+          "inputs": [
+            {
+              "type": "minecraft:storage",
+              "storage": "tutu_:",
+              "path": "math.vecrot.s"
+            },
+            {
+              "type": "minecraft:storage",
+              "storage": "tutu_:",
+              "path": "math.vecrot.in.vec[1]"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:mul",
+          "inputs": [
+            {
+              "type": "minecraft:storage",
+              "storage": "tutu_:",
+              "path": "math.vecrot.in.quat[3]"
+            },
+            {
+              "type": "minecraft:sub",
+              "left": {
+                "type": "minecraft:mul",
+                "inputs": [
+                  {
+                    "type": "minecraft:storage",
+                    "storage": "tutu_:",
+                    "path": "math.vecrot.in.quat[2]"
+                  },
+                  {
+                    "type": "minecraft:storage",
+                    "storage": "tutu_:",
+                    "path": "math.vecrot.in.vec[0]"
+                  }
+                ]
+              },
+              "right": {
+                "type": "minecraft:mul",
+                "inputs": [
+                  {
+                    "type": "minecraft:storage",
+                    "storage": "tutu_:",
+                    "path": "math.vecrot.in.quat[0]"
+                  },
+                  {
+                    "type": "minecraft:storage",
+                    "storage": "tutu_:",
+                    "path": "math.vecrot.in.vec[2]"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

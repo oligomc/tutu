@@ -1,0 +1,97 @@
+{
+  "type": "minecraft:sub",
+  "left": {
+    "type": "minecraft:mul",
+    "inputs": [
+      {
+        "type": "minecraft:sin",
+        "input": {
+          "type": "minecraft:mul",
+          "inputs": [
+            0.008726646,
+            {
+              "type": "minecraft:storage",
+              "storage": "tutu_:",
+              "path": "convert.ang2quat.in[0]"
+            }
+          ]
+        }
+      },
+      {
+        "type": "minecraft:cos",
+        "input": {
+          "type": "minecraft:mul",
+          "inputs": [
+            0.008726646,
+            {
+              "type": "minecraft:storage",
+              "storage": "tutu_:",
+              "path": "convert.ang2quat.in[1]"
+            }
+          ]
+        }
+      },
+      {
+        "type": "minecraft:cos",
+        "input": {
+          "type": "minecraft:mul",
+          "inputs": [
+            0.008726646,
+            {
+              "type": "minecraft:storage",
+              "storage": "tutu_:",
+              "path": "convert.ang2quat.in[2]"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "right": {
+    "type": "minecraft:mul",
+    "inputs": [
+      {
+        "type": "minecraft:cos",
+        "input": {
+          "type": "minecraft:mul",
+          "inputs": [
+            0.008726646,
+            {
+              "type": "minecraft:storage",
+              "storage": "tutu_:",
+              "path": "convert.ang2quat.in[0]"
+            }
+          ]
+        }
+      },
+      {
+        "type": "minecraft:sin",
+        "input": {
+          "type": "minecraft:mul",
+          "inputs": [
+            0.008726646,
+            {
+              "type": "minecraft:storage",
+              "storage": "tutu_:",
+              "path": "convert.ang2quat.in[1]"
+            }
+          ]
+        }
+      },
+      {
+        "type": "minecraft:sin",
+        "input": {
+          "type": "minecraft:mul",
+          "inputs": [
+            0.008726646,
+            {
+              "type": "minecraft:storage",
+              "storage": "tutu_:",
+              "path": "convert.ang2quat.in[2]"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
